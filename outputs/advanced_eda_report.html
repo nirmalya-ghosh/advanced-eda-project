@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced EDA Report</title>
+  <style>
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #172026; background: #f5f7fa; }
+    header { background: #12263a; color: white; padding: 34px 42px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1, h2 { margin: 0 0 12px; }
+    p, li { line-height: 1.55; }
+    section { margin-top: 32px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 22px 0; }
+    .kpi { background: white; border: 1px solid #d7dee8; border-radius: 8px; padding: 18px; }
+    .kpi span { display: block; color: #52616f; font-size: 13px; margin-bottom: 8px; }
+    .kpi strong { font-size: 23px; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    figure { margin: 0; background: white; border: 1px solid #d7dee8; border-radius: 8px; padding: 12px; }
+    img { width: 100%; height: auto; display: block; }
+    .data-table { border-collapse: collapse; width: 100%; background: white; margin-top: 12px; }
+    .data-table th, .data-table td { border: 1px solid #d7dee8; padding: 9px 10px; text-align: left; font-size: 14px; }
+    .data-table th { background: #edf2f7; }
+    code { background: #e8edf4; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Advanced Exploratory Data Analysis</h1>
+    <p>Pattern discovery, segment analysis, anomaly detection, and structured insight storytelling for retail commerce data.</p>
+  </header>
+  <main>
+    <div class="kpis">
+      <div class="kpi"><span>Clean Rows</span><strong>2,400</strong></div>
+      <div class="kpi"><span>Total Revenue</span><strong>$466,914</strong></div>
+      <div class="kpi"><span>Total Profit</span><strong>$68,394</strong></div>
+      <div class="kpi"><span>Repeat Rate</span><strong>45.5%</strong></div>
+      <div class="kpi"><span>Top Category</span><strong>Electronics</strong></div>
+      <div class="kpi"><span>Anomalies</span><strong>84</strong></div>
+    </div>
+
+    <section>
+      <h2>Executive Insights</h2>
+      <ul>
+        <li><strong>Electronics</strong> is the strongest revenue category.</li>
+        <li><strong>North</strong> leads regional profitability.</li>
+        <li>The strongest numeric relationship is <strong>revenue</strong> vs <strong>profit</strong> with correlation <strong>0.879</strong>.</li>
+        <li><strong>Segment 2</strong> is the largest behavioral segment found by clustering.</li>
+        <li>The anomaly watchlist flags unusual transactions for audit or business review.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Data Quality Audit</h2>
+      <p>The pipeline intentionally starts with duplicate rows, missing values, inconsistent category casing, and extreme values, then records every major cleanup action.</p>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>metric</th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>raw_rows</td>
+      <td>2412</td>
+    </tr>
+    <tr>
+      <td>duplicates_removed</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>missing_values_before_cleaning</td>
+      <td>215</td>
+    </tr>
+    <tr>
+      <td>invalid_dates_removed</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>clean_rows</td>
+      <td>2400</td>
+    </tr>
+    <tr>
+      <td>unit_price_outliers_capped</td>
+      <td>126</td>
+    </tr>
+    <tr>
+      <td>revenue_outliers_capped</td>
+      <td>209</td>
+    </tr>
+    <tr>
+      <td>profit_outliers_capped</td>
+      <td>132</td>
+    </tr>
+    <tr>
+      <td>shipping_days_outliers_capped</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <td>marketing_spend_outliers_capped</td>
+      <td>56</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>Visual Analysis Board</h2>
+      <div class="charts">
+        <figure><img src="monthly_revenue_trend.png" alt="Monthly revenue trend"></figure>
+        <figure><img src="revenue_by_category.png" alt="Revenue by category"></figure>
+        <figure><img src="profit_by_region.png" alt="Profit by region"></figure>
+        <figure><img src="repeat_rate_by_loyalty.png" alt="Repeat rate by loyalty tier"></figure>
+        <figure><img src="discount_margin_lift.png" alt="Profit margin by discount band"></figure>
+        <figure><img src="distribution_grid.png" alt="Distribution grid"></figure>
+        <figure><img src="correlation_heatmap.png" alt="Correlation heatmap"></figure>
+        <figure><img src="product_pareto.png" alt="Product Pareto chart"></figure>
+        <figure><img src="category_month_heatmap.png" alt="Category month heatmap"></figure>
+        <figure><img src="pca_segments_anomalies.png" alt="PCA segment map"></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Strongest Correlations</h2>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature_a</th>
+      <th>feature_b</th>
+      <th>correlation</th>
+      <th>abs_correlation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>revenue</td>
+      <td>profit</td>
+      <td>0.879</td>
+      <td>0.879</td>
+    </tr>
+    <tr>
+      <td>unit_price</td>
+      <td>revenue</td>
+      <td>0.806</td>
+      <td>0.806</td>
+    </tr>
+    <tr>
+      <td>revenue</td>
+      <td>customer_value_score</td>
+      <td>0.773</td>
+      <td>0.773</td>
+    </tr>
+    <tr>
+      <td>profit</td>
+      <td>customer_value_score</td>
+      <td>0.770</td>
+      <td>0.770</td>
+    </tr>
+    <tr>
+      <td>unit_price</td>
+      <td>profit</td>
+      <td>0.638</td>
+      <td>0.638</td>
+    </tr>
+    <tr>
+      <td>profit</td>
+      <td>profit_margin</td>
+      <td>0.635</td>
+      <td>0.635</td>
+    </tr>
+    <tr>
+      <td>page_views</td>
+      <td>prior_purchases</td>
+      <td>0.629</td>
+      <td>0.629</td>
+    </tr>
+    <tr>
+      <td>unit_price</td>
+      <td>customer_value_score</td>
+      <td>0.587</td>
+      <td>0.587</td>
+    </tr>
+    <tr>
+      <td>satisfaction_score</td>
+      <td>customer_value_score</td>
+      <td>0.496</td>
+      <td>0.496</td>
+    </tr>
+    <tr>
+      <td>prior_purchases</td>
+      <td>customer_value_score</td>
+      <td>0.475</td>
+      <td>0.475</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>Customer Segments</h2>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>eda_segment</th>
+      <th>orders</th>
+      <th>revenue</th>
+      <th>avg_profit</th>
+      <th>avg_margin</th>
+      <th>avg_discount</th>
+      <th>avg_satisfaction</th>
+      <th>repeat_rate</th>
+      <th>anomaly_rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Segment 1</td>
+      <td>410</td>
+      <td>57281.440</td>
+      <td>15.604</td>
+      <td>0.042</td>
+      <td>0.194</td>
+      <td>7.877</td>
+      <td>0.976</td>
+      <td>0.034</td>
+    </tr>
+    <tr>
+      <td>Segment 2</td>
+      <td>1053</td>
+      <td>150677.470</td>
+      <td>21.619</td>
+      <td>0.123</td>
+      <td>0.205</td>
+      <td>7.125</td>
+      <td>0.278</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <td>Segment 3</td>
+      <td>437</td>
+      <td>33995.860</td>
+      <td>-21.809</td>
+      <td>-0.474</td>
+      <td>0.230</td>
+      <td>7.187</td>
+      <td>0.350</td>
+      <td>0.062</td>
+    </tr>
+    <tr>
+      <td>Segment 4</td>
+      <td>500</td>
+      <td>224959.366</td>
+      <td>97.525</td>
+      <td>0.218</td>
+      <td>0.180</td>
+      <td>7.484</td>
+      <td>0.494</td>
+      <td>0.086</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+
+    <section>
+      <h2>Anomaly Watchlist</h2>
+      <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>order_id</th>
+      <th>order_date</th>
+      <th>region</th>
+      <th>category</th>
+      <th>product_id</th>
+      <th>sales_channel</th>
+      <th>revenue</th>
+      <th>profit</th>
+      <th>discount_rate</th>
+      <th>shipping_days</th>
+      <th>satisfaction_score</th>
+      <th>anomaly_score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ORD-200844</td>
+      <td>2025-12-23</td>
+      <td>North</td>
+      <td>Electronics</td>
+      <td>Ele-121</td>
+      <td>Mobile App</td>
+      <td>536.416</td>
+      <td>138.024</td>
+      <td>0.080</td>
+      <td>1.0</td>
+      <td>9.2</td>
+      <td>0.629</td>
+    </tr>
+    <tr>
+      <td>ORD-201462</td>
+      <td>2025-07-02</td>
+      <td>West</td>
+      <td>Electronics</td>
+      <td>Ele-116</td>
+      <td>Web</td>
+      <td>536.416</td>
+      <td>138.024</td>
+      <td>0.069</td>
+      <td>1.1</td>
+      <td>8.7</td>
+      <td>0.627</td>
+    </tr>
+    <tr>
+      <td>ORD-201123</td>
+      <td>2025-03-01</td>
+      <td>South</td>
+      <td>Electronics</td>
+      <td>Ele-113</td>
+      <td>Web</td>
+      <td>474.450</td>
+      <td>51.680</td>
+      <td>0.178</td>
+      <td>3.9</td>
+      <td>9.3</td>
+      <td>0.609</td>
+    </tr>
+    <tr>
+      <td>ORD-200625</td>
+      <td>2025-04-02</td>
+      <td>North</td>
+      <td>Home</td>
+      <td>Hom-107</td>
+      <td>Mobile App</td>
+      <td>24.050</td>
+      <td>-62.650</td>
+      <td>0.305</td>
+      <td>5.8</td>
+      <td>7.3</td>
+      <td>0.604</td>
+    </tr>
+    <tr>
+      <td>ORD-200437</td>
+      <td>2025-03-16</td>
+      <td>South</td>
+      <td>Fashion</td>
+      <td>Fas-119</td>
+      <td>Web</td>
+      <td>30.270</td>
+      <td>-84.670</td>
+      <td>0.262</td>
+      <td>4.0</td>
+      <td>6.7</td>
+      <td>0.601</td>
+    </tr>
+    <tr>
+      <td>ORD-201109</td>
+      <td>2025-06-05</td>
+      <td>South</td>
+      <td>Electronics</td>
+      <td>Ele-113</td>
+      <td>Web</td>
+      <td>536.416</td>
+      <td>138.024</td>
+      <td>0.341</td>
+      <td>5.6</td>
+      <td>6.2</td>
+      <td>0.594</td>
+    </tr>
+    <tr>
+      <td>ORD-202241</td>
+      <td>2025-08-31</td>
+      <td>North</td>
+      <td>Electronics</td>
+      <td>Ele-106</td>
+      <td>Web</td>
+      <td>536.416</td>
+      <td>138.024</td>
+      <td>0.202</td>
+      <td>6.1</td>
+      <td>6.7</td>
+      <td>0.592</td>
+    </tr>
+    <tr>
+      <td>ORD-201687</td>
+      <td>2025-11-27</td>
+      <td>East</td>
+      <td>Fashion</td>
+      <td>Fas-111</td>
+      <td>Marketplace</td>
+      <td>24.200</td>
+      <td>-63.310</td>
+      <td>0.310</td>
+      <td>4.8</td>
+      <td>6.6</td>
+      <td>0.588</td>
+    </tr>
+    <tr>
+      <td>ORD-201860</td>
+      <td>2025-12-20</td>
+      <td>Central</td>
+      <td>Fashion</td>
+      <td>Fas-116</td>
+      <td>Web</td>
+      <td>27.370</td>
+      <td>-40.610</td>
+      <td>0.139</td>
+      <td>4.5</td>
+      <td>5.9</td>
+      <td>0.586</td>
+    </tr>
+    <tr>
+      <td>ORD-200702</td>
+      <td>2025-12-30</td>
+      <td>Central</td>
+      <td>Electronics</td>
+      <td>Ele-120</td>
+      <td>Web</td>
+      <td>536.416</td>
+      <td>137.860</td>
+      <td>0.148</td>
+      <td>2.9</td>
+      <td>8.5</td>
+      <td>0.586</td>
+    </tr>
+    <tr>
+      <td>ORD-202355</td>
+      <td>2025-07-27</td>
+      <td>East</td>
+      <td>Sports</td>
+      <td>Spo-113</td>
+      <td>Marketplace</td>
+      <td>28.440</td>
+      <td>-62.850</td>
+      <td>0.297</td>
+      <td>5.4</td>
+      <td>9.0</td>
+      <td>0.585</td>
+    </tr>
+    <tr>
+      <td>ORD-202341</td>
+      <td>2025-09-06</td>
+      <td>South</td>
+      <td>Electronics</td>
+      <td>Ele-117</td>
+      <td>Marketplace</td>
+      <td>536.416</td>
+      <td>130.960</td>
+      <td>0.185</td>
+      <td>5.7</td>
+      <td>7.6</td>
+      <td>0.583</td>
+    </tr>
+  </tbody>
+</table>
+    </section>
+  </main>
+</body>
+</html>

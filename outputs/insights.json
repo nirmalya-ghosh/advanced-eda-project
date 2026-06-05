@@ -1,0 +1,17 @@
+{
+  "rows": 2400,
+  "total_revenue": 466914.13625,
+  "total_profit": 68394.495,
+  "average_profit_margin": 0.020219833333333333,
+  "repeat_customer_rate": 0.4554166666666667,
+  "top_revenue_category": "Electronics",
+  "top_profit_region": "North",
+  "strongest_correlation": {
+    "feature_a": "revenue",
+    "feature_b": "profit",
+    "correlation": 0.879
+  },
+  "high_vs_low_discount_margin_gap": -0.15540963943717023,
+  "anomaly_count": 84,
+  "largest_segment": "Segment 2"
+}

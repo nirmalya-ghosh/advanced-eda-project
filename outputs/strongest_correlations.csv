@@ -1,0 +1,16 @@
+feature_a,feature_b,correlation,abs_correlation
+revenue,profit,0.879,0.879
+unit_price,revenue,0.806,0.806
+revenue,customer_value_score,0.773,0.773
+profit,customer_value_score,0.77,0.77
+unit_price,profit,0.638,0.638
+profit,profit_margin,0.635,0.635
+page_views,prior_purchases,0.629,0.629
+unit_price,customer_value_score,0.587,0.587
+satisfaction_score,customer_value_score,0.496,0.496
+prior_purchases,customer_value_score,0.475,0.475
+revenue,profit_margin,0.451,0.451
+profit_margin,customer_value_score,0.435,0.435
+marketing_spend,profit_margin,-0.419,0.419
+shipping_days,satisfaction_score,-0.414,0.414
+units,profit,0.341,0.341

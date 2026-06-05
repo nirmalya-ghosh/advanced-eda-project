@@ -1,0 +1,11 @@
+metric,value
+raw_rows,2412
+duplicates_removed,12
+missing_values_before_cleaning,215
+invalid_dates_removed,0
+clean_rows,2400
+unit_price_outliers_capped,126
+revenue_outliers_capped,209
+profit_outliers_capped,132
+shipping_days_outliers_capped,19
+marketing_spend_outliers_capped,56
